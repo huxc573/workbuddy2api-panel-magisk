@@ -1,17 +1,12 @@
-**本模块 26.12.24_1**　发布于 02:01 UTC+8
+**本模块 26.12.26_1**　发布于 04:43 UTC+8
 
-**上游 2026.12.23.2316 的改动**
+**上游 2026.12.25.2259 的改动**
 
-* fix(responses): add message phase, unique item IDs, and empty id/call_id fallbacks
-* fix(models): deduplicate paid variants already present in main catalog
-* feat(panel): 积分到期分布改为账号 × 剩余天数矩阵
-* feat(pool): 到期积分优先清仓硬路由支持 1~7 日窗口
-* fix(panel): 补齐清仓窗口 4/5/6 下拉选项
-* feat(server): 根路径重定向到面板页
-* feat(panel): 模型与档位页每行模型 ID 后新增复制图标按钮
-* fix(panel): 顶部积分汇总排除已禁用账号的冻结到期桶
-* feat(panel): 错误汇总按时间窗口聚合与归因，确认状态改服务端存储
-* feat(panel): 代理池支持出口信息、地区分组与固定地区绑定
-* feat(cachestat): 按模型统计缓存有效期并智能设定会话粘性 TTL
+* docs: 合作伙伴节增加爱发电赞助入口 + GitHub FUNDING 文件
+* chore(autobot): 移除 404 的 changexbc/workbuddy-switch，补录 17 个活跃相关仓
+* fix(upstream): messages[].content null/缺失/[] 归一为空串；模型目录探测首号失败顺延下一号
+* feat(proxypool): 代理池支持 Cloudflare WARP 节点（warp://，进程内 wireguard-go 隧道）
+* fix(upstream): 跟版 CN 5.13.2 / GL 5.13.4 与 5.13.x 真机头集（X-Auth-Method/X-Userinfo/X-Agent-Core/X-Feature-Module、8 段 baggage、RPC 全链路 X-Device-Token）；chat UA 两版统一两段驼峰；夹具换 2026-12-25 双版本真机抓包
+* fix(upstream): 出站 chat body 补齐客户端形态字段 cache_retention / reasoning_summary / extra_vars（依据 5.13.x 双版本真机抓包与 cli 包静态实现）
 
 详情点击打开后，查看更新记录。
