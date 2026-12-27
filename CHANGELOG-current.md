@@ -1,12 +1,15 @@
-**本模块 26.12.26_1**　发布于 04:43 UTC+8
+**本模块 26.12.28_1**　发布于 02:59 UTC+8
 
-**上游 2026.12.25.2259 的改动**
+**上游 2026.12.27.2326 的改动**
 
-* docs: 合作伙伴节增加爱发电赞助入口 + GitHub FUNDING 文件
-* chore(autobot): 移除 404 的 changexbc/workbuddy-switch，补录 17 个活跃相关仓
-* fix(upstream): messages[].content null/缺失/[] 归一为空串；模型目录探测首号失败顺延下一号
-* feat(proxypool): 代理池支持 Cloudflare WARP 节点（warp://，进程内 wireguard-go 隧道）
-* fix(upstream): 跟版 CN 5.13.2 / GL 5.13.4 与 5.13.x 真机头集（X-Auth-Method/X-Userinfo/X-Agent-Core/X-Feature-Module、8 段 baggage、RPC 全链路 X-Device-Token）；chat UA 两版统一两段驼峰；夹具换 2026-12-25 双版本真机抓包
-* fix(upstream): 出站 chat body 补齐客户端形态字段 cache_retention / reasoning_summary / extra_vars（依据 5.13.x 双版本真机抓包与 cli 包静态实现）
+* fix(server): 流尾校验工具调用参数完整性，半截 JSON 记 interrupted 并单列归类
+* fix(panel): 覆盖导入时保留本地备注，本地为空才采用备份值
+* fix(server): 非流式/伪流式聚合也认异常 finish_reason，不再一律记 success
+* fix(server): 合并同一账号并发的网关 401，窗口内只求证一次、只计一次
+* fix(panel): 归档记逻辑状态、事件结果按 outcome 判成功（SSE 已提交 200 后失败不再算成功）
+* fix(upstream,panel): 设备令牌文件优先且 1 分钟缓存；登录 auth/token 带 X-Device-Token 并入盘
+* fix(upstream,panel): 设备令牌上限 1KB→4KB（真机 v3 约 1.2KB）并校验仅可见 ASCII
+* feat(upstream,panel): X-Device-Token 社区方案全量：内存推送 API、按号目录、intl 开关、配置热生效与供给脚本
+* feat(upstream): 内置可选设备令牌供给器（本机官方 turing-sdk，默认关）与 SDK native-only 回落
 
 详情点击打开后，查看更新记录。
