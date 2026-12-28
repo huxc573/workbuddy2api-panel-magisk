@@ -1,15 +1,12 @@
-**本模块 26.12.28_1**　发布于 02:59 UTC+8
+**本模块 26.12.28_2**　发布于 20:01 UTC+8
 
-**上游 2026.12.27.2326 的改动**
+**上游 2026.12.28.1626 的改动**
 
-* fix(server): 流尾校验工具调用参数完整性，半截 JSON 记 interrupted 并单列归类
-* fix(panel): 覆盖导入时保留本地备注，本地为空才采用备份值
-* fix(server): 非流式/伪流式聚合也认异常 finish_reason，不再一律记 success
-* fix(server): 合并同一账号并发的网关 401，窗口内只求证一次、只计一次
-* fix(panel): 归档记逻辑状态、事件结果按 outcome 判成功（SSE 已提交 200 后失败不再算成功）
-* fix(upstream,panel): 设备令牌文件优先且 1 分钟缓存；登录 auth/token 带 X-Device-Token 并入盘
-* fix(upstream,panel): 设备令牌上限 1KB→4KB（真机 v3 约 1.2KB）并校验仅可见 ASCII
-* feat(upstream,panel): X-Device-Token 社区方案全量：内存推送 API、按号目录、intl 开关、配置热生效与供给脚本
-* feat(upstream): 内置可选设备令牌供给器（本机官方 turing-sdk，默认关）与 SDK native-only 回落
+* fix(upstream): 先写回再通知，避免宽限期内重复提交已轮换的刷新凭据
+* fix(pool): 换凭证后重算规则快查表，global 号重启不再沿用 cn 的白名单
+* fix(server): tokensPerSecond 增加生成窗口可信度守卫（fix #445）
+* feat(usage): DeepSeek 官网价折算（100 积分 ≈ 官网价 / 1 亿 Token ≈ 官网价 / 按模型官网成本）+ /status 今日积分消耗 + 用量页 UI 修正
+* fix(upstream,panel): 设备令牌长度上限改可配置（默认 64KiB），推送 body 上限动态跟随（fix #441）
+* feat(pool): 到期积分两层选号（issue #435）
 
 详情点击打开后，查看更新记录。
